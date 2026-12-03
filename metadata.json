@@ -1,0 +1,6 @@
+{
+  "name": "Gift Arena Live",
+  "description": "เกมตอบโต้ผู้ชมในไลฟ์ TikTok สะสมคะแนนของขวัญแบบเรียลไทม์ พร้อมกระดานจัดอันดับและระบบสุ่มของรางวัลสำหรับผู้ทำคะแนนสูงสุด",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,541 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Noto Sans Thai", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0D12;
+    color: #F4F4F5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle dark studio scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Unified 2D Flat-Vector Party Dancer Animations (Hierarchical Joint Rig, 124 BPM synced) */
+@keyframes dance-root-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dance-root-jump {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-9px) scaleY(1.02);
+  }
+  65% {
+    transform: translateY(-1px) scaleY(0.98);
+  }
+}
+
+@keyframes upper-sway-0 {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes upper-sway-1 {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-1px);
+  }
+}
+
+@keyframes upper-sway-2 {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes upper-sway-3 {
+  0%, 100% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes head-bob-groove {
+  0%, 100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translateY(1px) rotate(2.5deg);
+  }
+}
+
+/* Arm pivots anchored at shoulder joints inside 110x138 SVG viewBox */
+@keyframes arm-l-groove {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes arm-r-groove {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes arm-l-disco {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes arm-r-disco {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes arm-l-celebrate {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes arm-r-celebrate {
+  0%, 100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+/* Leg pivots anchored at hip joints inside 110x138 SVG viewBox */
+@keyframes leg-l-step {
+  0%, 100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes leg-r-step {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes leg-l-kick {
+  0%, 100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(18deg) translateY(-4px);
+  }
+}
+
+@keyframes leg-r-kick {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes audition-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.28;
+  }
+}
+
+@keyframes heart-float-up {
+  0% {
+    transform: translateY(8px) scale(0.85);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-42px) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-dance-root-0 {
+  animation: dance-root-bounce 0.484s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.animate-dance-root-1 {
+  animation: dance-root-jump 0.62s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.animate-dance-root-2 {
+  animation: dance-root-bounce 0.56s ease-in-out infinite;
+}
+.animate-dance-root-3 {
+  animation: dance-root-jump 0.484s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-upper-0 {
+  transform-origin: 55px 78px;
+  animation: upper-sway-0 0.968s ease-in-out infinite;
+}
+.animate-upper-1 {
+  transform-origin: 55px 78px;
+  animation: upper-sway-1 0.968s ease-in-out infinite;
+}
+.animate-upper-2 {
+  transform-origin: 55px 78px;
+  animation: upper-sway-2 1.12s ease-in-out infinite;
+}
+.animate-upper-3 {
+  transform-origin: 55px 78px;
+  animation: upper-sway-3 0.968s ease-in-out infinite;
+}
+
+.animate-head-bob {
+  transform-origin: 50% 85%;
+  animation: head-bob-groove 0.968s ease-in-out infinite;
+}
+
+.animate-arm-l-0 {
+  transform-box: view-box;
+  transform-origin: 39px 54px;
+  animation: arm-l-groove 0.968s ease-in-out infinite;
+}
+.animate-arm-r-0 {
+  transform-box: view-box;
+  transform-origin: 71px 54px;
+  animation: arm-r-groove 0.968s ease-in-out infinite;
+}
+
+.animate-arm-l-1 {
+  transform-box: view-box;
+  transform-origin: 41px 54px;
+  animation: arm-l-disco 0.62s ease-in-out infinite;
+}
+.animate-arm-r-1 {
+  transform-box: view-box;
+  transform-origin: 69px 54px;
+  animation: arm-r-disco 0.62s ease-in-out infinite;
+}
+
+.animate-arm-l-2 {
+  transform-box: view-box;
+  transform-origin: 42px 54px;
+  animation: arm-l-groove 1.12s ease-in-out infinite;
+}
+.animate-arm-r-2 {
+  transform-box: view-box;
+  transform-origin: 68px 54px;
+  animation: arm-r-groove 1.12s ease-in-out infinite;
+}
+
+.animate-arm-l-3 {
+  transform-box: view-box;
+  transform-origin: 41px 54px;
+  animation: arm-l-celebrate 0.484s ease-in-out infinite;
+}
+.animate-arm-r-3 {
+  transform-box: view-box;
+  transform-origin: 69px 54px;
+  animation: arm-r-celebrate 0.484s ease-in-out infinite;
+}
+
+.animate-leg-l-0 {
+  transform-box: view-box;
+  transform-origin: 47px 82px;
+  animation: leg-l-step 0.968s ease-in-out infinite;
+}
+.animate-leg-r-0 {
+  transform-box: view-box;
+  transform-origin: 63px 82px;
+  animation: leg-r-step 0.968s ease-in-out infinite;
+}
+
+.animate-leg-l-1 {
+  transform-box: view-box;
+  transform-origin: 47px 82px;
+  animation: leg-l-kick 0.62s ease-in-out infinite;
+}
+.animate-leg-r-1 {
+  transform-box: view-box;
+  transform-origin: 63px 82px;
+  animation: leg-r-step 0.62s ease-in-out infinite;
+}
+
+.animate-leg-l-2 {
+  transform-box: view-box;
+  transform-origin: 49px 84px;
+  animation: leg-l-step 1.12s ease-in-out infinite;
+}
+.animate-leg-r-2 {
+  transform-box: view-box;
+  transform-origin: 61px 84px;
+  animation: leg-r-step 1.12s ease-in-out infinite;
+}
+
+.animate-leg-l-3 {
+  transform-box: view-box;
+  transform-origin: 47px 82px;
+  animation: leg-l-step 0.484s ease-in-out infinite;
+}
+.animate-leg-r-3 {
+  transform-box: view-box;
+  transform-origin: 63px 82px;
+  animation: leg-r-step 0.484s ease-in-out infinite;
+}
+
+.animate-stage-shadow {
+  animation: audition-shadow 0.484s ease-in-out infinite;
+}
+.animate-heart-burst {
+  animation: heart-float-up 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Single-row stage walking & overlapping choreography (compositor-only transform) */
+@keyframes stage-roam-0 {
+  0%, 100% {
+    transform: translateX(8%);
+  }
+  50% {
+    transform: translateX(92%);
+  }
+}
+
+@keyframes stage-roam-1 {
+  0%, 100% {
+    transform: translateX(90%);
+  }
+  50% {
+    transform: translateX(10%);
+  }
+}
+
+@keyframes stage-roam-2 {
+  0%, 100% {
+    transform: translateX(20%);
+  }
+  45% {
+    transform: translateX(82%);
+  }
+  75% {
+    transform: translateX(35%);
+  }
+}
+
+@keyframes stage-roam-3 {
+  0%, 100% {
+    transform: translateX(76%);
+  }
+  40% {
+    transform: translateX(14%);
+  }
+  70% {
+    transform: translateX(62%);
+  }
+}
+
+@keyframes stage-roam-4 {
+  0%, 100% {
+    transform: translateX(32%);
+  }
+  50% {
+    transform: translateX(94%);
+  }
+}
+
+@keyframes stage-roam-5 {
+  0%, 100% {
+    transform: translateX(68%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+}
+
+.animate-roam-0 {
+  animation: stage-roam-0 11s ease-in-out infinite;
+}
+.animate-roam-1 {
+  animation: stage-roam-1 13.5s ease-in-out infinite;
+}
+.animate-roam-2 {
+  animation: stage-roam-2 15s ease-in-out infinite;
+}
+.animate-roam-3 {
+  animation: stage-roam-3 14s ease-in-out infinite;
+}
+.animate-roam-4 {
+  animation: stage-roam-4 10.5s ease-in-out infinite;
+}
+.animate-roam-5 {
+  animation: stage-roam-5 12.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dance-root-0,
+  .animate-dance-root-1,
+  .animate-dance-root-2,
+  .animate-dance-root-3,
+  .animate-upper-0,
+  .animate-upper-1,
+  .animate-upper-2,
+  .animate-upper-3,
+  .animate-head-bob,
+  .animate-arm-l-0,
+  .animate-arm-r-0,
+  .animate-arm-l-1,
+  .animate-arm-r-1,
+  .animate-arm-l-2,
+  .animate-arm-r-2,
+  .animate-arm-l-3,
+  .animate-arm-r-3,
+  .animate-leg-l-0,
+  .animate-leg-r-0,
+  .animate-leg-l-1,
+  .animate-leg-r-1,
+  .animate-leg-l-2,
+  .animate-leg-r-2,
+  .animate-leg-l-3,
+  .animate-leg-r-3,
+  .animate-stage-shadow,
+  .animate-disco-beam-l,
+  .animate-disco-beam-r,
+  .animate-disco-ball,
+  .animate-eq-bar,
+  .animate-roam-0,
+  .animate-roam-1,
+  .animate-roam-2,
+  .animate-roam-3,
+  .animate-roam-4,
+  .animate-roam-5 {
+    animation: none;
+  }
+}
+
+/* Disco House Tech Stage Lighting (compositor-only transforms & opacity) */
+@keyframes disco-beam-left {
+  0%, 100% {
+    transform: rotate(-18deg) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: rotate(15deg) scaleY(1.06);
+    opacity: 0.68;
+  }
+}
+
+@keyframes disco-beam-right {
+  0%, 100% {
+    transform: rotate(18deg) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: rotate(-15deg) scaleY(1.06);
+    opacity: 0.68;
+  }
+}
+
+@keyframes disco-ball-shimmer {
+  0%, 100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(6deg) scale(1.03);
+  }
+}
+
+@keyframes eq-bar-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.92;
+  }
+}
+
+.animate-disco-beam-l {
+  transform-origin: 50% 0%;
+  animation: disco-beam-left 3.87s ease-in-out infinite;
+}
+
+.animate-disco-beam-r {
+  transform-origin: 50% 0%;
+  animation: disco-beam-right 3.87s ease-in-out infinite;
+}
+
+.animate-disco-ball {
+  animation: disco-ball-shimmer 1.94s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar-pulse 0.484s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
